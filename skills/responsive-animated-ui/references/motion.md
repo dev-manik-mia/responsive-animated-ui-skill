@@ -9,6 +9,8 @@ No libraries. Put both files in the project:
 
 Set `--bg --ink --line --accent` on your own `:root`, after `motion.css`. Everything is opt in. Reduced motion and short landscape screens get a still page automatically.
 
+Selling an object? Start with [product.md](product.md); these are the supporting effects.
+
 ## Pick by what the content says
 
 | Content | Effect | Markup |

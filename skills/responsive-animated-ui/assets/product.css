@@ -1,0 +1,79 @@
+/* Product experience parts. Load after motion.css. Everything is opt in. See references/product.md. */
+
+/* Choices: radios inside labels, so keyboard and screen readers work untouched */
+.picks{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.picks legend{margin-bottom:8px;padding:0;font-weight:600}
+.pick{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:border-color .3s,transform .5s var(--fx-ease)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick:has(:checked){border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.pick:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.pick i{width:20px;height:20px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px #0003}
+@media (hover:hover){.pick:hover{transform:translateY(-3px)}}
+
+/* The mood change opens as a circle from the control that was used */
+html.mood::view-transition-old(root){animation:none}
+html.mood::view-transition-new(root){animation:mood .8s var(--fx-ease)}
+@keyframes mood{from{clip-path:circle(0 at var(--vx) var(--vy))}to{clip-path:circle(150vmax at var(--vx) var(--vy))}}
+[data-show][hidden]{display:none!important}
+
+/* Product resizes with the chosen size: set --size on the choice, put .sized on the product */
+.sized{scale:var(--size,1);transition:scale .7s var(--fx-ease)}
+
+/* Exploded view. --p comes from the .scene. Each layer sets --n: negative goes up, positive down */
+[data-explode]{display:grid;place-items:center}
+[data-layer]{grid-area:1/1;translate:0 calc(var(--n,0) * var(--p,0) * var(--spread,64px));transition:opacity .4s,scale .6s var(--fx-ease);max-width:100%}
+[data-explode].focus [data-layer]:not(.on){opacity:.18}
+[data-explode].focus [data-layer].on{scale:1.08}
+
+/* Drag to turn */
+[data-spin]{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}[data-spin]:active{cursor:grabbing}
+[data-spin] img{-webkit-user-drag:none}
+[data-spin]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+[data-spin] [data-frame]:not(.on){display:none}
+.turning{transform:perspective(1200px) rotateY(var(--turn,0deg))}
+
+/* Lights off. .lit shows only in the dark, the torch follows the pointer */
+[data-night]{position:relative;isolation:isolate;transition:background-color .6s,color .6s}
+[data-night].dark{background:var(--night,#07090b);color:#e9f1f0}
+.lit{opacity:0;transition:opacity .6s}.dark .lit{opacity:1;filter:drop-shadow(0 0 6px var(--lume,#8dffd8))}
+[data-night].dark::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(240px circle at var(--tx,50%) var(--ty,50%),#bff5ff2e,transparent 70%)}
+
+/* Magnifier: <figure data-lens="2.4"><img></figure> */
+[data-lens]{position:relative;touch-action:pan-y}[data-lens]>img{display:block;width:100%}
+.lens{position:absolute;left:0;top:0;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;border:1px solid #fff9;box-shadow:0 12px 32px #0006;background-repeat:no-repeat;pointer-events:none;opacity:0;transition:opacity .25s}
+.lens.on{opacity:1}
+
+/* Cards that catch the light */
+.glint{position:relative;overflow:hidden;isolation:isolate}
+.glint::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,var(--shine,#ffffff59) 50%,transparent 60%);translate:-120% 0}
+.glint::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),var(--glow,#ffffff40),transparent 70%)}
+.glint>img,.glint>svg{transition:scale .8s var(--fx-ease),rotate .8s var(--fx-ease)}
+@media (hover:hover){.glint:hover::before{opacity:1}.glint:hover::after{translate:120% 0;transition:translate .9s var(--fx-ease)}.glint:hover>img,.glint:hover>svg{scale:1.07;rotate:-3deg}}
+.glint:focus-within::before{opacity:1}
+
+/* Filter dims the rest so the range stays in view */
+[data-filter] [data-cat]{transition:opacity .5s,scale .5s var(--fx-ease)}
+[data-filter] [data-cat].dim{opacity:.22;scale:.96}
+
+/* Giant product name behind the product */
+.bigword{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:clamp(72px,22vw,300px);line-height:1;white-space:nowrap;overflow:hidden;pointer-events:none}
+
+/* Material backdrop that the pointer combs: <canvas data-strands> inside a positioned section */
+canvas[data-strands]{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--strand,#8883)}
+
+/* Bag drawer: <dialog data-bag> */
+[data-bag]{margin:0 0 0 auto;width:min(420px,100%);height:100%;max-height:100%;border:0;padding:24px;background:var(--bg);color:var(--ink);overflow-y:auto}
+[data-bag][open]{animation:bagin .6s var(--fx-ease)}@keyframes bagin{from{translate:100% 0}}
+[data-bag] li button{margin-left:8px;padding:0 4px;border:0;background:none;font:inherit;cursor:pointer}
+[data-bag]::backdrop{background:#0007}
+.flyer{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--accent);z-index:80;pointer-events:none}
+
+/* Size dial: <div data-dialer> with a range input; the kit draws the arc */
+[data-dialer] .arc{display:block;width:100%;max-width:520px;margin-inline:auto;overflow:hidden;fill:currentColor;stroke:currentColor}
+[data-dialer] .arc g{transition:rotate .4s var(--fx-ease);transform-origin:250px 260px}
+[data-dialer] input{width:100%;min-height:44px;accent-color:var(--accent)}
+
+@media (prefers-reduced-motion:reduce){
+  .pick,.sized,[data-layer],.glint::after,.glint>img,.glint>svg,[data-night],.lit,[data-dialer] .arc g{transition:none}
+  [data-bag][open]{animation:none}
+}

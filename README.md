@@ -5,6 +5,7 @@ A Claude skill (and Claude Code plugin) that builds and redesigns web pages so t
 - **Responsive:** phone-first layout rules.
 - **Unslop:** an audit and nine passes that remove the usual AI look.
 - **Motion:** scroll reveals, text splits, pinned scenes, sideways galleries, stacked cards, loader, hover effects. Plain CSS and JavaScript, no libraries.
+- **Product experiences:** the product's own behaviour becomes the interface. Mood swap, exploded view, drag to turn, lights off, magnifier, configurator, engraving, size dial, bag.
 - **Checked:** a script tests five screen widths, reduced motion and scripts off.
 
 ## Install
@@ -14,7 +15,7 @@ A Claude skill (and Claude Code plugin) that builds and redesigns web pages so t
 Inside Claude Code, run:
 
 ```
-/plugin marketplace add dev-manik-mia/responsive-animated-ui
+/plugin marketplace add dev-manik-mia/responsive-animated-ui-skill
 /plugin install responsive-animated-ui@responsive-animated-ui
 ```
 
@@ -23,16 +24,16 @@ Updates come with `/plugin marketplace update responsive-animated-ui`.
 ### Claude Code (copy the skill)
 
 ```bash
-git clone https://github.com/dev-manik-mia/responsive-animated-ui.git
+git clone https://github.com/dev-manik-mia/responsive-animated-ui-skill.git
 mkdir -p ~/.claude/skills
-cp -r responsive-animated-ui/skills/responsive-animated-ui ~/.claude/skills/
+cp -r responsive-animated-ui-skill/skills/responsive-animated-ui ~/.claude/skills/
 ```
 
 For one project only, copy it to `.claude/skills/` inside that project instead.
 
 ### Claude.ai and the Claude apps
 
-1. Download `responsive-animated-ui.zip` from the latest [release](https://github.com/dev-manik-mia/responsive-animated-ui/releases).
+1. Download `responsive-animated-ui.zip` from the latest [release](https://github.com/dev-manik-mia/responsive-animated-ui-skill/releases).
 2. On claude.ai, open Settings, then Capabilities, and use Upload skill in the Skills section.
 
 Code execution has to be on for skills to run there. The page checker needs Node and Playwright, which may not be available there, so step 6 may have to be skipped.
@@ -49,6 +50,8 @@ Start a new session, then ask for what you want:
 
 > Unslop this page and make it work on phones
 
+> Build a product page for my watch shop
+
 ## Page checker
 
 ```bash
@@ -60,12 +63,13 @@ Run it from the folder where Playwright is installed, or set `PLAYWRIGHT_FROM` t
 
 ## Demo
 
-Open `demo/index.html`. The studio in it is invented.
+Open `demo/index.html` (a studio) or `demo/watch/index.html` (a watch shop). Both businesses are invented.
 
 ## Credits
 
 - The unslop rules are adapted from [unslop](https://heydamir.design/unslop) by Damir Sokolovsky, CC BY 4.0. See `skills/responsive-animated-ui/references/unslop/LICENSE`.
 - Several effects were inspired by [everwell.ae](https://everwell.ae/) and [lavidagroup.com.au](https://lavidagroup.com.au/) and written from scratch. No code, text or images from either site are included.
+- Product interactions were informed by watching two concept store videos (a watch shop and a jewellery shop) and written from scratch. No code, names or artwork from them are included.
 - Demo photos are CC0, listed in `demo/CREDITS.md`.
 
 ## Licence

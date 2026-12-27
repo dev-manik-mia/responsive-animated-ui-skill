@@ -1,10 +1,10 @@
 {
   "name": "responsive-animated-ui",
-  "version": "1.0.0",
-  "description": "Builds and redesigns web pages that work from phone to desktop, move with purpose and don't look AI-generated. Includes a plain CSS and JS motion kit and a page checker.",
+  "version": "1.1.0",
+  "description": "Builds and redesigns web pages that work from phone to desktop, move with purpose and don't look AI-generated. Includes plain CSS and JS motion and product interaction kits and a page checker.",
   "author": { "name": "Manik Mia" },
-  "homepage": "https://github.com/dev-manik-mia/responsive-animated-ui",
-  "repository": "https://github.com/dev-manik-mia/responsive-animated-ui",
+  "homepage": "https://github.com/dev-manik-mia/responsive-animated-ui-skill",
+  "repository": "https://github.com/dev-manik-mia/responsive-animated-ui-skill",
   "license": "MIT",
-  "keywords": ["responsive", "animation", "motion", "ui", "ux", "design", "unslop", "landing-page"]
+  "keywords": ["responsive", "animation", "motion", "ui", "ux", "design", "unslop", "landing-page", "ecommerce", "product-page"]
 }

@@ -29,7 +29,7 @@
 
   // Split headings. Screen readers get the whole sentence, scripts that join letters are only split by word.
   $$('[data-split]').forEach(el => {
-    const joined = /[؀-ۿঀ-৿ऀ-ॿ]/.test(el.textContent), chars = el.dataset.split === 'chars' && !joined; let k = 0;
+    const joined = /[\u0600-\u06ff\u0980-\u09ff\u0900-\u097f]/.test(el.textContent), chars = el.dataset.split === 'chars' && !joined; let k = 0;
     const walk = node => [...node.childNodes].forEach(n => {
       if (n.nodeType === 1) return n.tagName === 'BR' || n.tagName === 'svg' ? 0 : walk(n);
       if (n.nodeType !== 3 || !n.textContent.trim()) return;
