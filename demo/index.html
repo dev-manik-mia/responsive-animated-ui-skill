@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln Row, a demo of responsive-animated-ui</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../skills/responsive-animated-ui/assets/motion.css">
+<style>
+:root{--bg:#f1ebe3;--ink:#241d18;--line:#241d1826;--accent:#9a4a27;--muted:#62574d;--dark:#1b1512;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/24px system-ui,sans-serif;overflow-x:clip}
+main,footer{overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,72px);line-height:1.08}
+h3{font-size:24px;line-height:32px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+[id]{scroll-margin-top:24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.lead{font-size:18px;line-height:28px;color:var(--muted);max-width:52ch}
+section.pad{padding-block:clamp(64px,10vw,128px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{font:400 24px/32px var(--serif);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav ul{display:flex;gap:24px;list-style:none;padding:0}
+.hero{display:grid;gap:32px;align-content:center;min-height:calc(100svh - 72px);padding-block:24px 48px}
+.hero h1{font-size:clamp(48px,9vw,112px);line-height:1}
+.hero .copy{display:grid;gap:24px;justify-items:start}
+.hero figure{aspect-ratio:4/3;border-radius:16px}
+@media (min-width:840px){.hero{grid-template-columns:1fr 1fr;align-items:center}.hero figure{aspect-ratio:4/5;max-height:calc(100svh - 120px)}}
+.stages{background:var(--dark);color:#f4ede6}
+.stages .pin{display:grid;gap:32px;align-content:center;padding:48px 16px}
+.stage{display:grid;gap:12px;justify-items:center;text-align:center}
+.stage img{width:min(560px,100%);aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.stage p{max-width:44ch;color:#cfc3b8}
+html.js:not(.calm) .stages .pin{grid-template-areas:"s";place-items:center;height:100svh}
+html.js:not(.calm) .stage{grid-area:s;opacity:0;transform:translateY(32px)}
+html.js:not(.calm) .stage.on{opacity:1;transform:none}
+html.js:not(.calm) .stage.past{transform:translateY(-32px)}
+html.js:not(.calm) .stage img{max-height:56svh}
+.stack{margin-top:48px}
+.plan{display:grid;gap:16px;background:#fbf8f4;border:1px solid var(--line);border-radius:16px;padding:24px;min-height:280px;align-content:start}
+.plan p{color:var(--muted);max-width:52ch}
+.plan .price{font:400 48px/56px var(--serif);color:var(--ink)}
+.plan .btn-fill{justify-self:start}
+@media (min-width:840px){.plan{padding:48px}}
+.road{display:grid;gap:32px;margin-top:48px}
+.road svg{width:100%;height:auto}
+.road ol{display:grid;gap:16px;list-style:none;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.rail{background:#e6ddd2}
+.rail .pin{display:flex;align-items:center}
+.rail .track{gap:24px;padding-inline:max(16px,(100vw - 1200px)/2)}
+.rail figure{width:min(520px,80vw);display:grid;gap:12px}
+.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.rail.flat{padding-block:48px}
+.faq{display:grid;gap:32px}
+@media (min-width:840px){.faq{grid-template-columns:1fr 1fr}}
+.count{font:400 clamp(72px,14vw,160px)/1 var(--serif);font-variant-numeric:tabular-nums}
+footer{background:var(--dark);color:#f4ede6;padding-block:64px}
+footer .wrap{display:grid;gap:16px;justify-items:start}
+footer .btn-fill{color:#f4ede6;--fill:#f4ede6;--fill-ink:#1b1512}
+[data-loader] p{font:400 48px/56px var(--serif);font-variant-numeric:tabular-nums}
+</style>
+<script src="../skills/responsive-animated-ui/assets/motion.js" defer></script>
+</head>
+<body>
+<div data-loader aria-hidden="true"><p data-loader-count>0</p><i></i></div>
+<header class="wrap nav">
+  <a class="brand" href="#top">Kiln Row</a>
+  <nav aria-label="Main"><ul><li><a class="u-link" href="#classes">Classes</a></li><li><a class="u-link" href="#questions">Questions</a></li></ul></nav>
+</header>
+<main id="top">
+  <div class="wrap hero" data-now>
+    <div class="copy">
+      <h1 data-split="words">Make the bowl you eat from</h1>
+      <p class="lead" data-fx="rise" data-delay="300">Evening pottery for beginners, eight people to a room. Clay, glaze and firing are part of the fee. An invented studio, shown to demonstrate the motion kit.</p>
+      <a class="btn-fill" href="#classes" data-fx="rise" data-delay="450">See the classes</a>
+    </div>
+    <figure class="frame" data-fx="iris" data-delay="200"><img src="img/clay-vase.webp" alt="Two hands shaping a small clay pot on a turning wheel" width="1600" height="1067"></figure>
+  </div>
+
+  <section class="scene stages" style="--len:320vh" aria-label="How a pot is made">
+    <div class="pin">
+      <div class="stage" data-step="0"><img src="img/clay-centre.webp" alt="Hands pressing a lump of clay to the middle of the wheel" width="1600" height="1067"><h3>Centre</h3><p>The first evening goes on this. Once the clay stops wobbling, everything else gets easier.</p></div>
+      <div class="stage" data-step="1"><img src="img/clay-wall.webp" alt="Fingers pulling up the wall of a pot" width="1600" height="1067"><h3>Pull the wall</h3><p>Slow hands, wet clay. Most people keep their third try.</p></div>
+      <div class="stage" data-step="2"><img src="img/clay-glaze.webp" alt="Rows of green and blue glazed bottles" width="1600" height="1067"><h3>Glaze and fire</h3><p>Pick a colour in week five. Pots come out of the kiln the week after.</p></div>
+    </div>
+  </section>
+
+  <section class="pad" id="classes">
+    <div class="wrap">
+      <h2 data-split="words">Three ways in</h2>
+      <div class="stack" style="--stack-top:24px">
+        <article class="plan"><h3>One evening</h3><p class="price">£38</p><p>Two hours at the wheel. We fire one piece and keep it for you to collect.</p><a class="btn-fill" href="#questions">Ask about an evening</a></article>
+        <article class="plan"><h3>Six weeks</h3><p class="price">£210</p><p>Centring to glazing, one evening a week. Expect to take home four or five pieces.</p><a class="btn-fill" href="#questions">Ask about the course</a></article>
+        <article class="plan"><h3>Open studio</h3><p class="price">£65</p><p>A month of Saturday access for people who have finished a course.</p><a class="btn-fill" href="#questions">Ask about Saturdays</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="wrap">
+      <h2 data-split="words">From lump to table</h2>
+      <div class="road" data-scrub="mid">
+        <svg viewBox="0 0 1200 120" fill="none" stroke="#9a4a27" stroke-width="3" aria-hidden="true"><path data-draw d="M4 60C204 4 396 116 600 60S996 4 1196 60"/></svg>
+        <ol data-stagger="rise" data-gap="120"><li><h3>Week one</h3><p>Centre and open</p></li><li><h3>Week three</h3><p>Trim the foot</p></li><li><h3>Week five</h3><p>Glaze</p></li><li><h3>Week seven</h3><p>Collect from the shelf</p></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="rail" aria-label="The studio">
+    <div class="pin"><div class="track">
+      <figure><img src="img/clay-bowls.webp" alt="Stacks of unglazed bowls on a bench" width="1600" height="1200"><figcaption>Bowls waiting for their first firing</figcaption></figure>
+      <figure><img src="img/clay-stack.webp" alt="Terracotta pots stacked in a shaft of light" width="1600" height="1067"><figcaption>The drying corner</figcaption></figure>
+      <figure><img src="img/clay-glaze.webp" alt="Glazed bottles in shades of green and blue" width="1600" height="1067"><figcaption>This season’s glazes</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section class="pad" id="questions">
+    <div class="wrap faq">
+      <div>
+        <p class="count"><span data-count="8">8</span></p>
+        <p class="lead">places in each class, so everyone gets a wheel</p>
+      </div>
+      <div data-one>
+        <details class="acc"><summary>What should I wear</summary><div class="in-acc"><p>Old clothes and short nails. Aprons are by the door.</p></div></details>
+        <details class="acc"><summary>Can I miss a week</summary><div class="in-acc"><p>Yes. Come to any Saturday session that month to catch up.</p></div></details>
+        <details class="acc"><summary>Is the glaze food safe</summary><div class="in-acc"><p>This is a demo, so there is no real glaze. A real studio should state what it has tested.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>Come and get muddy</h2>
+    <p>Kiln Row is a made up studio for this demo.</p>
+    <a class="btn-fill" href="#top">Back to the top</a>
+  </div>
+</footer>
+</body>
+</html>
