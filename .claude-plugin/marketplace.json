@@ -3,14 +3,14 @@
   "owner": { "name": "Manik Mia" },
   "metadata": {
     "description": "Responsive, animated UI that doesn't look AI-generated.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "responsive-animated-ui",
       "source": "./",
       "description": "Phone-first layout, an unslop audit and a tested scroll and hover motion kit, interactive product pages, checked at five screen widths.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "design"
     }
   ]

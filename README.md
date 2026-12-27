@@ -5,7 +5,7 @@ A Claude skill (and Claude Code plugin) that builds and redesigns web pages so t
 - **Responsive:** phone-first layout rules.
 - **Unslop:** an audit and nine passes that remove the usual AI look.
 - **Motion:** scroll reveals, text splits, pinned scenes, sideways galleries, stacked cards, loader, hover effects. Plain CSS and JavaScript, no libraries.
-- **Product experiences:** the product's own behaviour becomes the interface. Mood swap, exploded view, drag to turn, lights off, magnifier, configurator, engraving, size dial, bag.
+- **Product experiences:** the product's own behaviour becomes the interface. A real-time 3D stage, mood swap, exploded view, drag to turn, lights off, magnifier, configurator, engraving, size dial, bag.
 - **Checked:** a script tests five screen widths, reduced motion and scripts off.
 
 ## Install
@@ -63,13 +63,14 @@ Run it from the folder where Playwright is installed, or set `PLAYWRIGHT_FROM` t
 
 ## Demo
 
-Open `demo/index.html` (a studio) or `demo/watch/index.html` (a watch shop). Both businesses are invented.
+Open `demo/index.html` (a studio) or `demo/watch/index.html` (a 3D watch shop). Both businesses are invented. To rebuild the watch, see `demo/watch/README.md`.
 
 ## Credits
 
 - The unslop rules are adapted from [unslop](https://heydamir.design/unslop) by Damir Sokolovsky, CC BY 4.0. See `skills/responsive-animated-ui/references/unslop/LICENSE`.
 - Several effects were inspired by [everwell.ae](https://everwell.ae/) and [lavidagroup.com.au](https://lavidagroup.com.au/) and written from scratch. No code, text or images from either site are included.
 - Product interactions were informed by watching two concept store videos (a watch shop and a jewellery shop) and written from scratch. No code, names or artwork from them are included.
+- The watch demo uses [three.js](https://threejs.org/) (MIT) and the Archivo typeface (SIL OFL).
 - Demo photos are CC0, listed in `demo/CREDITS.md`.
 
 ## Licence

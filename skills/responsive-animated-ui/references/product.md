@@ -2,6 +2,16 @@
 
 For shops, product pages and launches: let the object's own behaviour become the interface. A watch comes apart, ticks and glows. A ring catches light and has a size. A shoe turns over. If the same effect would fit any other product, it is the wrong one.
 
+## The bar
+
+A product page is judged on how the product looks before anything it does. Pick the source for the main product in this order:
+
+1. **The user's photos or 3D model.** Ask first.
+2. **Real-time 3D built for the job**, when the object is made of simple solids: watches, jewellery, bottles, cans, speakers, phones, lamps.
+3. **Cut-out or generated product images**, for soft or organic things (food, fabric, shoes) that code cannot model well.
+
+A flat vector drawing, CSS shapes or a placeholder box is a wireframe. Never deliver one as the finished product. If none of the three is possible, say so and ask for pictures.
+
 ## Find the interactions
 
 Write this table for the product before choosing effects. One row per question a buyer asks.
@@ -18,6 +28,29 @@ Write this table for the product before choosing effects. One row per question a
 | When do I get it? | ships | bag with delivery choices and arrival dates |
 
 Then pick one **signature** (the thing people would describe to a friend) and give each later section one interaction from the table. Three to six in all. A section whose interaction answers no question stays still.
+
+## One 3D product, many poses
+
+The strongest version keeps one object on a fixed canvas and moves it from section to section: large beside the headline, gone for the colour cards, apart, close on its insides, glowing in the dark, then in the buyer's hands. `assets/stage3d.js` does the lighting, scroll blending, pointer tilt, card snapshots and reduced motion. It needs `npm i three esbuild`; bundle to one classic script (`--format=iife`) so the page also opens from disk. You write the model and one pose per section. A worked example is in the repository under `demo/watch/`.
+
+```js
+import { createStage } from './stage3d.js';
+const stage = createStage({ canvas, model, poses: {
+  hero:   (p, narrow) => ({ x: narrow ? .5 : .7, y: narrow ? .34 : .54, h: narrow ? .5 : .93, units: 3.5, rx: -.12, ry: -.45, rz: 0, night: 0 }),
+  layers: (p, narrow) => ({ x: .66, y: .5, h: .9, units: 3.5 + p * 1.5, rx: -1.1 * p, ry: 0, rz: .28 * p, night: 0 }),
+}, onFrame(pose) { /* move parts, fade lume, by pose numbers */ } });
+```
+
+Every pose returns the same keys. Keep a still picture in the HTML for no script and no WebGL, hidden once the canvas has drawn (`html.gl`).
+
+What makes it read as real, not as a toy:
+- Metal needs something to reflect: softboxes plus dark strips. An even white room turns steel into grey plastic.
+- Bevel every edge. Turn round parts with `LatheGeometry`.
+- Vary finishes: polished and brushed side by side.
+- Print surfaces with canvas textures (dial, labels, engraving), so words and colours change live.
+- Keep glass nearly invisible. Too much reflection washes out the colour under it.
+- Small true details sell it: real time on the hands, moving gears, a date that is today's.
+- For glow use emissive paint plus additive sprites.
 
 ## Stage it
 - Product large, on a plain ground that takes its colour from the chosen variant (`--wash`, `--accent`).
@@ -57,6 +90,17 @@ Say which level the user has before promising an effect, and ask for better asse
 | 3D model (GLB) | everything, with `<model-viewer>` or Three.js | works without a fallback photo |
 
 Never fake a level: no CSS-filter "gold version" of a silver product presented as real stock. A drawn SVG product is a mockup, so say so.
+
+## Look before you report
+
+Screenshot every section at desktop and phone width, and each choice changed. Passing `check.mjs` says nothing about beauty. Fix until every answer is yes:
+
+- Would someone believe this is a photo or a render of a real object at first glance?
+- Is the product the largest thing on screen, with nothing covering it or cut off by accident?
+- Does each section show something the others do not?
+- On a phone, are headline and product both clear, not on top of each other?
+- Does a mood change repaint the whole page?
+- Is mirrored text (backs, insides) the right way round?
 
 ## Kit
 
